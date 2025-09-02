@@ -29,11 +29,12 @@ function App() {
     newPassword();
   }, [numbersAllowed, charactersAllowed, length, newPassword]);
 
-  const copyPassword = () => {
+  const copyPassword = useCallback(() => {
+    // navigator.clipboard.writeText(password);
     window.navigator.clipboard.writeText(password);
     copyRef.current?.select();
-    // copyRef.current?.setSelectionRange(0, 5);
-  }
+    // copyRef.current?.setSelectionRange(0, 5)
+  }, [password]);
 
   return (
     <>
